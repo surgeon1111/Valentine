@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow-x:hidden;
+    font-family:Arial;
+    text-align:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+}
+
+/* контейнер */
+.container{
+    padding:40px 20px;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    font-size:42px;
+}
+
+/* главное фото */
+.main-photo{
+    width:280px;
+    border-radius:20px;
+    margin:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+/* боковые фото */
+.side{
+    position:fixed;
+    width:120px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+    opacity:0.9;
+    z-index:1;
+}
+
+.left{ left:20px; top:120px; }
+.right{ right:20px; top:120px; }
+
+.bottom.left{
+    top:auto;
+    bottom:40px;
+}
+
+.bottom.right{
+    top:auto;
+    bottom:40px;
+}
+
+/* кнопки */
+button{
+    padding:14px 24px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:white;
+    color:#ff4d6d;
+    position:absolute;
+}
+
+/* причины */
+.reasons{
+    max-width:600px;
+    margin:auto;
+    background:rgba(255,255,255,0.2);
+    padding:20px;
+    border-radius:15px;
+    text-align:left;
+}
+
+/* сердечки */
+.heart{
+    position:fixed;
+    top:-10px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+/* кнопка музыки */
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- боковые фото -->
+<img src="side1.jpg" class="side left">
+<img src="side2.jpg" class="side right">
+<img src="side3.jpg" class="side left bottom">
+<img src="side4.jpg" class="side right bottom">
+
+<!-- музыка -->
+<audio id="music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn">🎵 Click anywhere to play music</button>
+
+<div class="container">
+
+<h1>Happy Valentines Day ❤️</h1>
+<h2 id="loveTimer"></h2>
+
+<p>Made this because paper is boring and you can open this anytime and anywhere ✨</p>
+
+<img src="photo.jpg" class="main-photo">
+
+<h2>Reasons why I love you:</h2>
+
+<div class="reasons">
+<ul>
+<li>You are an amazing, kind, special, hardworking person</li>
+<li>You are a good listener and nice to talk to</li>
+<li>You make me smile and you're funny</li>
+<li>We are alike</li>
+<li>You are my comfort person ❤️</li>
+<li>You are beautiful inside and out</li>
+<li>You are a great supporter</li>
+<li>You make me feel seen, understood and loved</li>
+<li>You are a great friend and a great son</li>
+<li>You made me excited and hopeful about my future</li>
+<li>You changed my perspectives</li>
+<li>You helped me discover myself</li>
+<li>You make me a better person</li>
+<li>I want to be better for you</li>
+<li>You make me happy</li>
+<li>You are cute</li>
+<li>Time with you is always the best</li>
+<li>I want our future together</li>
+<li>I just love you</li>
+<li>I am thankful for everything you do</li>
+</ul>
+</div>
+
+<h2>Will you be my valentine? 💌</h2>
+
+<button class="yes" onclick="yesAnswer()">Yes ❤️</button>
+<button class="no" id="noBtn">No</button>
+
+<p id="result" style="font-size:22px;"></p>
+
+</div>
+
+<script>
+
+/* ===== музыка запускается один раз без ломания кнопок ===== */
+const music = document.getElementById("music");
+let musicStarted = false;
+document.addEventListener("click", () => {
+    if(!musicStarted){
+        music.play().catch(()=>{});
+        musicStarted = true;
+    }
+});
+
+/* ===== ответ YES ===== */
+function yesAnswer(){
+    document.getElementById("result").innerHTML =
+    "😌❤️ YAYYY LOVE YOU ENDLESSLY MY BABY";
+}
+
+/* ===== убегающая кнопка NO ===== */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", ()=>{
+    const x = Math.random()*(window.innerWidth-100);
+    const y = Math.random()*(window.innerHeight-50);
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+});
+
+/* ===== падающие сердечки ===== */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    heart.style.animationDuration=(3+Math.random()*3)+"s";
+
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+/* ===== счетчик отношений ===== */
+const startDate = new Date("2025-06-13"); // поменяй на вашу дату
+
+function updateLoveTimer(){
+    const now=new Date();
+    const diff=now-startDate;
+
+    const days=Math.floor(diff/(1000*60*60*24));
+    const hours=Math.floor((diff/(1000*60*60))%24);
+    const minutes=Math.floor((diff/(1000*60))%60);
+
+    document.getElementById("loveTimer").innerHTML=
+        `We are together ❤️ ${days} days ${hours} hours ${minutes} minutes`;
+}
+
+updateLoveTimer();
+setInterval(updateLoveTimer,60000);
+
+</script>
+
+</body>
+</html>
